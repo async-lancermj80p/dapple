@@ -1,5 +1,5 @@
 import 'package:dapple/core/widgets/buttons/primary_button.dart';
-import 'package:dapple/core/widgets/section_progress_bar.dart';
+import 'package:dapple/core/widgets/progress_bar/section_progress_bar.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_palette.dart';
 
@@ -11,8 +11,7 @@ class QuestionTemplateScreen extends StatelessWidget {
       required this.onTap,
       required this.resizeToAvoidBottomInset,
       this.buttonWidget,
-      required this.buttonText,
-      required this.theme});
+      required this.buttonText});
 
   final Widget widgetTop;
   final Widget widgetBottom;
@@ -20,7 +19,6 @@ class QuestionTemplateScreen extends StatelessWidget {
   final bool resizeToAvoidBottomInset;
   final Widget? buttonWidget;
   final String buttonText;
-  final Color theme;
 
   @override
   Widget build(BuildContext context) {
@@ -31,18 +29,11 @@ class QuestionTemplateScreen extends StatelessWidget {
         children: [
           ShaderMask(
               shaderCallback: (Rect bounds) {
-                if (theme == AppPalette.primaryColor) {
-                  return LinearGradient(
-                    colors: [Color(0x66FFFFFF), Colors.transparent],
-                    begin: Alignment.topCenter,
-                    end: Alignment.center,
-                  ).createShader(bounds);
-                } else {
-                  // Return a solid transparent shader in dark mode
-                  return const LinearGradient(
-                    colors: [Colors.transparent, Colors.transparent],
-                  ).createShader(bounds);
-                }
+                return LinearGradient(
+                  colors: [Color(0x66FFFFFF), Colors.transparent],
+                  begin: Alignment.topCenter,
+                  end: Alignment.center,
+                ).createShader(bounds);
               },
               blendMode: BlendMode.lighten, // Darkening effect
               child: Container(
@@ -50,11 +41,9 @@ class QuestionTemplateScreen extends StatelessWidget {
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                      image: AssetImage(theme == AppPalette.primaryColor
-                          ? "assets/image_bg.png"
-                          : "assets/section/bg_image_sec.png"),
+                      image: AssetImage("assets/image_bg.png"),
                       fit: BoxFit.cover,
-                      colorFilter: ColorFilter.mode(theme, BlendMode.color)),
+                      colorFilter: ColorFilter.mode(AppPalette.primaryColor, BlendMode.color)),
                 ),
               )),
           SingleChildScrollView(
@@ -63,9 +52,11 @@ class QuestionTemplateScreen extends StatelessWidget {
               child: Column(
                 children: [
                   SectionProgressBar(
-                    lightThemeBarEnabled: true,
-                    livesIndicatorDisabled:
-                        theme == AppPalette.secondaryColor ? true : false,
+                    backButtonColor: AppPalette.white,
+                    progressColor: AppPalette.white,
+                    bgColor: AppPalette.primaryColorLight,
+                    progressBar: true,
+                    livesIndicator: true,
                   ),
                   Spacer(),
                   widgetTop,
@@ -97,7 +88,7 @@ class QuestionTemplateScreen extends StatelessWidget {
                             onTap: onTap,
                             text: buttonText,
                             primaryColor: AppPalette.white,
-                            bgColor: theme,
+                            bgColor: AppPalette.primaryColor,
                             child: buttonWidget,
                           ),
                           const SizedBox(
